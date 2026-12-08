@@ -17,9 +17,7 @@ def home():
         model_inputs = format_model_inputs(form_input)
         prediction = Model().predict(model_inputs)
 
-        # Source: https://pencilprogrammer.com/format-currency-python/
-        formatted_pred = "${:,.2f}".format(prediction)
-        return render_template('index.html', prediction=formatted_pred)
+        return render_template('index.html', prediction=prediction)
 
     return render_template('index.html')
 
